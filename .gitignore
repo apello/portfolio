@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.DS_Store
+May2026_Grad copy.docx
+LinkedinPhoto.png
