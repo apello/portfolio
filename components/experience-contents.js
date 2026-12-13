@@ -13,7 +13,9 @@ export default function ExperienceContents({ sections }) {
 
     function updateActive() {
       frame = undefined;
-      const threshold = 120;
+      const header = document.querySelector('.site-header');
+      const toggle = document.querySelector('.contents-toggle');
+      const threshold = (header?.getBoundingClientRect().height || 0) + (toggle?.getBoundingClientRect().height || 0) + 24;
       let current = '';
       for (const id of ids) {
         const element = document.getElementById(id);
