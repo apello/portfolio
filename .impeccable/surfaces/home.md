@@ -6,11 +6,11 @@ Mode: Experience. Recruiters need a direct route to experience; personal visitor
 
 **THESIS:** A personal index that makes the work accessible without reducing the person to a resume.
 
-**OWN-WORLD:** Restrained neutral surfaces, confident sans typography, and occasional gold or purple fields, never combined in one component.
+**OWN-WORLD:** A narrow centered column, black-and-white surfaces, and Geist typography with the starter's arrow links.
 
 **STORY:** Meet Abdirahman, find the experience immediately, then follow writing and photographs when available.
 
-**FIRST VIEWPORT:** Right-aligned navigation above a large name and short introduction, alongside a circular portrait; experience is the primary link.
+**FIRST VIEWPORT:** Right-aligned navigation beginning with home, above a name and short introduction alongside a circular portrait; experience is the primary link.
 
 **FORM:** seed: none (unavailable); the design launcher was unavailable. The user requested a minimal portfolio, a name and portrait in a row, and right-aligned navigation.
 

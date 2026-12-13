@@ -1,8 +1,8 @@
 # Design
 
-The portfolio is a quiet, content-first personal index. Wide margins, a right-aligned navigation, and a large, direct introduction make the work easy to find. The supplied portrait is displayed as a circle.
+The portfolio is a compact, content-first personal index. A narrow centered column, right-aligned navigation, and a direct introduction make the work easy to find. The supplied portrait is displayed as a circle.
 
-The palette follows the visitor's system color scheme. A muted gold highlights the primary path and a deeper purple distinguishes a separate project; they are not combined within components. The experience page uses readable timelines and a reusable project section. Writing and photography use a common related-content link to connect the two without interrupting either.
+The palette defaults to the visitor's system color scheme, with a manual light/dark toggle. Backgrounds are pure white or pure black, and contrasting controls use the opposite color. The Geist font and arrow icon follow the original portfolio starter. The experience page uses readable timelines and outlined, rounded project cards with links at the top and a full-width image beneath the content. On wide screens, a profile card and scroll-aware contents flank the same narrow reading column; on smaller screens, the card moves into the page and the contents become a dropdown. Writing and photography use a common related-content link to connect the two without interrupting either.
 
 Keep content readable, navigation obvious, and layouts responsive. Avoid inventing work, photographs, or posts.
 
