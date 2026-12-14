@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 import ThemeToggle from '@/components/theme-toggle';
 
 const links = [
-  ['/', 'Home'],
-  ['/experience', 'Experiences'],
-  ['/blog', 'Writing'],
-  ['/photography', 'Photos'],
+  ['/', 'home'],
+  ['/experience', 'experiences'],
+  ['/blog', 'writing'],
+  ['/photography', 'photos'],
 ];
 
 export default function SiteHeader() {

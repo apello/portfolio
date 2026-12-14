@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import ProjectSection from '@/components/project-section';
 import ExperienceProfile from '@/components/experience-profile';
-import ExperienceContents from '@/components/experience-contents';
+import PageContents from '@/components/page-contents';
 
 export const metadata = { title: 'Experiences' };
 
@@ -26,7 +26,7 @@ export default function Experience() {
 
   return <div className="experience-layout">
     <div className="page-intro"><h1>Experiences</h1></div>
-    <ExperienceContents sections={contents} />
+    <PageContents sections={contents} />
     <aside className="experience-profile-panel" aria-label="About Abdirahman"><ExperienceProfile /></aside>
     <div className="experience-body">
     <section className="experience-section" id="work"><div className="section-heading"><h2>Work experience</h2></div><div className="roles">{roles.map(role => <article className="role" id={role.id} key={role.id}><div className="role-header"><div className="role-company"><Image src={role.logo || '/portrait.png'} alt="" width={40} height={40} className="role-logo" /><div><h3>{role.company}</h3><p className="role-title">{role.title}</p></div></div><div className="role-meta"><time>{role.date}</time><span>{role.place}</span></div></div><ul>{role.points.map(point => <li key={point}>{point}</li>)}</ul></article>)}</div></section>

@@ -1,5 +1,6 @@
 import matter from 'gray-matter';
 import { config, session } from '@/lib/auth';
+import { parseRelatedSlugs } from '@/lib/content';
 import { publishFiles } from '@/lib/github';
 
 export const dynamic = 'force-dynamic';
@@ -19,16 +20,22 @@ export async function POST(request) {
     const title = text(form, 'title');
     const slug = text(form, 'slug');
     const date = text(form, 'date');
-    const related = text(form, 'related');
-    if (!['post', 'photo'].includes(type) || !title || title.length > 150 || !slugPattern.test(slug) || slug.length > 100 || !datePattern.test(date) || (related && !slugPattern.test(related))) {
+    const legacyRelated = text(form, 'related');
+    const relatedPosts = parseRelatedSlugs(form.has('relatedPost') ? text(form, 'relatedPost') : type === 'photo' ? legacyRelated : '');
+    const relatedPhotos = parseRelatedSlugs(form.has('relatedPhoto') ? text(form, 'relatedPhoto') : type === 'post' ? legacyRelated : '');
+    if (!relatedPosts || !relatedPhotos) {
+      return Response.json({ error: 'Related slugs must use lowercase letters, numbers, and hyphens, with a comma between each slug and at most 100 characters per slug.' }, { status: 400 });
+    }
+    if (!['post', 'photo'].includes(type) || !title || title.length > 150 || !slugPattern.test(slug) || slug.length > 100 || !datePattern.test(date)) {
       return Response.json({ error: 'Check the title, date, and slugs. Slugs use lowercase letters, numbers, and hyphens.' }, { status: 400 });
     }
+    const related = { ...(relatedPosts.length && { relatedPost: relatedPosts }), ...(relatedPhotos.length && { relatedPhoto: relatedPhotos }) };
     let files;
     if (type === 'post') {
       const description = text(form, 'description');
       const body = text(form, 'body');
       if (!description || description.length > 500 || !body || body.length > 200000) return Response.json({ error: 'Add a description and a post under 200,000 characters.' }, { status: 400 });
-      const frontmatter = { title, date, description, ...(related && { relatedPhoto: related }) };
+      const frontmatter = { title, date, description, ...related };
       files = [{ path: `content/posts/${slug}.md`, content: matter.stringify(body, frontmatter), encoding: 'utf-8' }];
     } else {
       const image = form.get('image');
@@ -42,7 +49,7 @@ export async function POST(request) {
       else if (bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP') extension = 'webp';
       else return Response.json({ error: 'The image must be a JPEG, PNG, or WebP file.' }, { status: 400 });
       const imagePath = `/photos/${slug}.${extension}`;
-      const metadata = { title, date, caption, alt, image: imagePath, ...(related && { relatedPost: related }) };
+      const metadata = { title, date, caption, alt, image: imagePath, ...related };
       files = [
         { path: `public${imagePath}`, content: bytes.toString('base64'), encoding: 'base64' },
         { path: `content/photos/${slug}.json`, content: JSON.stringify(metadata, null, 2) + '\n', encoding: 'utf-8' },

@@ -1,14 +1,26 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
-export default function ExperienceContents({ sections }) {
+function sectionIds(sections) {
+  return sections.flatMap(section => [section.id, ...sectionIds(section.children || [])]);
+}
+
+function ContentsItems({ sections, activeId, onSelect }) {
+  return <ul>{sections.map(section => <li key={section.id}>
+    <a href={`#${encodeURIComponent(section.id)}`} aria-current={activeId === section.id ? 'location' : undefined} onClick={onSelect}>{section.label}</a>
+    {section.children?.length > 0 && <ContentsItems sections={section.children} activeId={activeId} onSelect={onSelect} />}
+  </li>)}</ul>;
+}
+
+export default function PageContents({ sections }) {
   const [activeId, setActiveId] = useState('');
   const [open, setOpen] = useState(false);
   const buttonRef = useRef(null);
+  const contentsId = useId();
 
   useEffect(() => {
-    const ids = sections.flatMap(section => [section.id, ...(section.children || []).map(child => child.id)]);
+    const ids = sectionIds(sections);
     let frame;
 
     function updateActive() {
@@ -48,24 +60,17 @@ export default function ExperienceContents({ sections }) {
     }
   }
 
-  return <aside className="experience-contents" onKeyDown={handleKeyDown}>
-    <div className="experience-contents-inner">
-      <button ref={buttonRef} className="contents-toggle" type="button" aria-expanded={open} aria-controls="experience-contents-list" onClick={() => setOpen(!open)}>
+  return <aside className="page-contents" onKeyDown={handleKeyDown}>
+    <div className="page-contents-inner">
+      <button ref={buttonRef} className="contents-toggle" type="button" aria-expanded={open} aria-controls={contentsId} onClick={() => setOpen(!open)}>
         <span>On this page</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
           {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 5h14M3 10h14M3 15h14" />}
         </svg>
       </button>
-      <nav id="experience-contents-list" className={`contents-nav${open ? ' is-open' : ''}`} aria-label="On this page">
+      <nav id={contentsId} className={`contents-nav${open ? ' is-open' : ''}`} aria-label="On this page">
         <p className="contents-heading">On this page</p>
-        <ul>
-          {sections.map(section => <li key={section.id}>
-            <a href={`#${section.id}`} aria-current={activeId === section.id ? 'location' : undefined} onClick={() => setOpen(false)}>{section.label}</a>
-            {section.children && <ul>{section.children.map(child => <li key={child.id}>
-              <a href={`#${child.id}`} aria-current={activeId === child.id ? 'location' : undefined} onClick={() => setOpen(false)}>{child.label}</a>
-            </li>)}</ul>}
-          </li>)}
-        </ul>
+        <ContentsItems sections={sections} activeId={activeId} onSelect={() => setOpen(false)} />
       </nav>
     </div>
   </aside>;

@@ -8,15 +8,13 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     function updateVisibility() {
-      setVisible(window.scrollY >= window.innerHeight);
+      setVisible(window.scrollY > 0);
     }
 
     updateVisibility();
     window.addEventListener('scroll', updateVisibility, { passive: true });
-    window.addEventListener('resize', updateVisibility);
     return () => {
       window.removeEventListener('scroll', updateVisibility);
-      window.removeEventListener('resize', updateVisibility);
     };
   }, []);
 

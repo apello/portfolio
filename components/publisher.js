@@ -31,13 +31,13 @@ export default function Publisher() {
     {type === 'post' ? <>
       <label>Short description<input name="description" required maxLength={500} /></label>
       <label>Post<small>Write or paste Markdown. Images can be included with Markdown image links.</small><textarea name="body" required maxLength={200000} /></label>
-      <label>Related photograph slug <small>Optional. If set, both pages will link to each other, even if the photograph is published later.</small><input name="related" pattern="[a-z0-9]+(-[a-z0-9]+)*" /></label>
     </> : <>
       <label>Photograph<small>JPEG, PNG, or WebP; maximum 2 MB.</small><input name="image" type="file" accept="image/jpeg,image/png,image/webp" required /></label>
       <label>Image description<small>Describe the image for someone who cannot see it.</small><input name="alt" required maxLength={500} /></label>
       <label>Caption <small>Optional.</small><input name="caption" maxLength={500} /></label>
-      <label>Related blog post slug <small>Optional. If set, both pages will link to each other, even if the post is published later.</small><input name="related" pattern="[a-z0-9]+(-[a-z0-9]+)*" /></label>
     </>}
+    <label>Related writing slugs <small>Optional. Separate multiple slugs with commas; links appear in both directions once published.</small><input name="relatedPost" placeholder="first-post, another-post" /></label>
+    <label>Related photo slugs <small>Optional. Separate multiple slugs with commas; links appear in both directions once published.</small><input name="relatedPhoto" placeholder="first-photo, another-photo" /></label>
     <button className="button" disabled={busy}>{busy ? 'Publishing…' : 'Publish to GitHub'}</button>
     {message && <p className="form-message" role="status">{message}</p>}
   </form>;
